@@ -1,0 +1,39 @@
+LEGO RACERS VR    /    WINDOWS x64    /    PC VR 1.0.0
+
+1. Install LEGO Racers (1999) on your PC using your own copy of the game.
+2. Extract the entire PC VR ZIP to a separate folder. Keep bin next to RacersVR.exe.
+3. Connect your headset to the PC and start your OpenXR runtime.
+4. Open RacersVR.exe. Browse to the installed game's folder, or drag it into
+   Game Folder. Choose the one with LEGO.JAM and the music files (.TUN).
+5. Click LAUNCH IN VR. Start a single-player race from the monitor.
+   The race world appears in the headset. Menus, the HUD and pause stay on
+   the monitor. Keep a keyboard or gamepad handy.
+
+The launcher remembers your folder. Next time, open RacersVR.exe and launch.
+To make a shortcut, right-click RacersVR.exe and choose Send to > Desktop
+(Show more options first on Windows 11). Leave the original files in place.
+
+ON THE TRACK
+On Touch controllers, steer with either stick. Right trigger accelerates,
+left trigger brakes, A uses an item and left Menu pauses. Click the right
+stick or press F12 while racing to recenter. Runtime bindings can vary.
+Seat height offsets your view in metres. World scale defaults to 10 game
+units per metre. Reset VR settings restores both defaults.
+
+IF YOU GET STUCK
+- Choose the installed PC game folder, not the installer, ISO or mod ZIP.
+  Restore missing files from your original installation.
+- No headset view during the race? Check the headset's PC connection and
+  active OpenXR runtime. Exit the game, reconnect and launch again.
+- Play on Desktop checks the game without VR. VR needs OpenGL 4.5.
+- Missing DLL? Extract the complete ZIP again. Don't move the launcher alone.
+- To update, close the game and extract the new ZIP into a fresh folder.
+  To remove the mod, delete only the extracted mod folder and its shortcut.
+  Launcher preferences live in %LOCALAPPDATA%\Craighead Labs\Racers VR.
+  Saves and renderer settings live separately in %APPDATA%\isledecomp\racers.
+
+Unofficial fan project. No original game content is included.
+Project and source: https://github.com/RyanCraighead/lego-racers-vr
+Downloads: https://github.com/RyanCraighead/lego-racers-vr/releases
+Support: https://github.com/RyanCraighead/lego-racers-vr/issues
+See licenses for engine and third-party notices.

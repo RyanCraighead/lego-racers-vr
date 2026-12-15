@@ -1,0 +1,30 @@
+LEGO Racers VR is an unofficial fan project. LEGO and LEGO Racers are
+trademarks of their respective owners. Original game assets are not included.
+
+Launcher and port source, build scripts, changes and dependency versions
+https://github.com/RyanCraighead/lego-racers-vr
+Use the source at the same tag as your Windows download. Initialize the
+miniaudio submodule as described in the README. See Racers-LGPL-3.0.txt and
+GPL-3.0.txt. You can rebuild and replace the program and libraries in bin.
+
+Based on work by the isle decompilation and portability projects
+https://github.com/isledecomp/racers
+https://github.com/isledecomp/racers-portable
+
+Modified FFmpeg Indeo 5 video decoder subset, including work by Maxim
+Poliakovski and other FFmpeg contributors. Distributed here under LGPL v3
+using the LGPL 2.1 or later option. See 3rdparty/ffmpeg-indeo5 in the source
+tree for individual credits and the integration changes. https://ffmpeg.org/
+
+SDL 3.4.12 and HIDAPI (see SDL3.txt and HIDAPI.txt)
+https://github.com/libsdl-org/SDL
+
+miniaudio by David Reid (see miniaudio.txt)
+https://github.com/mackron/miniaudio
+
+OpenXR SDK 1.1.60 loader by The Khronos Group Inc. and contributors,
+including JsonCpp. See OpenXR.txt and JsonCpp.txt.
+https://github.com/KhronosGroup/OpenXR-SDK
+
+Microsoft Visual C++ runtime files (msvcp140, vcruntime140, vcruntime140_1)
+are Microsoft components distributed with the Windows build.

@@ -1,10 +1,29 @@
-# LEGO Racers VR — PC VR Mod
+# LEGO Racers VR for Windows
 
-**LEGO Racers (1999), in VR on your PC.**
+**[Download the Windows x64 launcher](https://github.com/RyanCraighead/lego-racers-vr/releases/latest/download/LEGO-Racers-VR-Windows-x64.zip)** · [Release notes and other versions](https://github.com/RyanCraighead/lego-racers-vr/releases)
+
+Play the original LEGO Racers (1999) in PC VR. You need your own installed PC game and an OpenXR headset connected to your computer.
 
 An unofficial PC VR mod by **Ryan Craighead**, adding OpenXR stereo rendering, head tracking, and VR controller input to LEGO Racers.
 
-This is the **Windows PC VR version**. The [standalone Quest app](https://github.com/RyanCraighead/quest-racers) is a separate project. Using a Quest headset with this version still requires a PC connection; this repository is not an Android APK.
+If you use a Quest headset, keep it connected to the PC while playing. For a standalone headset, see the separate [Quest app](https://github.com/RyanCraighead/quest-racers).
+
+## Install and launch
+
+1. Download **[LEGO-Racers-VR-Windows-x64.zip](https://github.com/RyanCraighead/lego-racers-vr/releases/latest/download/LEGO-Racers-VR-Windows-x64.zip)**. On the Releases page choose that file under **Assets**. GitHub’s source archives don’t include the launcher.
+2. Right-click the ZIP and choose **Extract All**. Use a separate folder and keep `RacersVR.exe` alongside the `bin` folder.
+3. Connect your headset to your PC and start your OpenXR runtime.
+4. Open **RacersVR.exe**. Click **Browse** and choose your installed LEGO Racers (1999) folder. You can also drop the folder into the path field.
+5. Click **Launch in VR**. On your monitor, start a **single-player race**. The 3D race appears in the headset. **Menus, the HUD and pause stay on your monitor.**
+6. While racing, face forward and click the right thumbstick or press **F12** to recenter.
+
+![Windows PC VR launcher showing the game folder picker, VR settings and both launch buttons](docs/pc-launcher.png)
+
+The launcher remembers the folder and your VR settings. To play again, open `RacersVR.exe` and click **Launch in VR**. **Play on Desktop** runs the port without OpenXR. You can create a desktop shortcut to `RacersVR.exe` without moving the file.
+
+### Updates and removal
+
+Close the game and extract a new release into a fresh folder. To remove the mod, delete only its extracted folder and any shortcut you made. The launcher reads your original installation in place. Preferences live under `%LOCALAPPDATA%\Craighead Labs\Racers VR`. The port keeps saves and renderer settings in `%APPDATA%\isledecomp\racers`. Back up this folder before testing a new version.
 
 ## What the mod adds
 
@@ -32,29 +51,13 @@ Important limitations in the current `main` branch:
 
 - A Windows x64 PC and graphics drivers supporting OpenGL 4.5. The VR path uses the `opengl3` renderer and requests an OpenGL 4.5 context.
 - A PC-connected VR headset and an active Windows OpenXR runtime.
-- An OpenXR-enabled build of this mod.
+- The Windows ZIP linked above. The launcher uses .NET Framework 4.7.2 or later.
 - The installed LEGO Racers game folder:
   - `LEGO.JAM` — game content.
   - `*.TUN` — music files; keep these alongside the game content.
   - `*.AVI` — original intro videos, if you want to play them. The launch example below skips them.
 
 Use the **installed game folder**, not the installer folder on a mounted CD/ISO. You can leave your original installation where it is and point the mod at it.
-
-## Install and launch
-
-1. Check this repository's [Releases](https://github.com/RyanCraighead/lego-racers-vr/releases) for a packaged **Windows PC VR build**. If no Windows package is listed, use the source-build instructions below.
-2. Extract the complete package into its own folder. Keep `LEGORacers.exe` and its accompanying DLLs together; do not copy only the executable.
-3. Connect your headset to the PC and select the intended OpenXR runtime through your headset software.
-4. Open PowerShell in the mod's folder and run this **single-line command**, replacing the game-data path with your own:
-
-```powershell
-.\LEGORacers.exe --openxr --renderer opengl3 --path "C:\Games\LEGO Racers" -novideo -window
-```
-
-5. Use the desktop menus to start a single-player race. The stereo VR view starts during the race; the desktop menu is not currently a headset menu.
-6. Sit comfortably, look forward, and recenter using the control below.
-
-You do not need to replace the original game's executable. Back up your saves before experimenting with development builds.
 
 ## VR controls
 
@@ -91,10 +94,10 @@ Install **Git**, **CMake 3.25 or newer**, and **Visual Studio 2022 / Build Tools
 Run these commands in PowerShell:
 
 ```powershell
-git clone https://github.com/RyanCraighead/lego-racers-vr.git
+git clone --recurse-submodules https://github.com/RyanCraighead/lego-racers-vr.git
 cd lego-racers-vr
 cmake -S . -B build-vr -G "Visual Studio 17 2022" -A x64 -DRACERS_OPENXR=ON
-cmake --build build-vr --config RelWithDebInfo --parallel
+cmake --build build-vr --config RelWithDebInfo --target legoracers --parallel
 ```
 
 The first configuration downloads the pinned SDL3 and OpenXR SDK dependencies, so it needs an internet connection. A separate system-wide OpenXR SDK installation is not required.
@@ -107,6 +110,16 @@ With the Visual Studio configuration above, launch the built application with:
 
 **Do not omit `-DRACERS_OPENXR=ON`: VR is disabled by default in the CMake configuration.** Omitting the launch option `--openxr` runs the desktop version instead.
 
+### Package the Windows launcher
+
+Install the **.NET desktop development** workload, **.NET Framework 4.7.2 targeting pack** and the **MSVC v143 x64** tools in Visual Studio 2022. After the OpenXR build above, run the following in PowerShell.
+
+```powershell
+.\tools\package-pcvr.ps1
+```
+
+The script builds the WPF launcher and writes `build-release\LEGO-Racers-VR-Windows-x64.zip` using a fixed list of binaries and notices. Extract it into a new directory for testing. You can verify the launcher without a headset using **Play on Desktop**. See [the PC VR release checklist](docs/PC_RELEASE.md).
+
 ## Troubleshooting and feedback
 
 - **“Configured without -DRACERS_OPENXR=ON”:** use a PC VR build or reconfigure and rebuild with that option enabled.
@@ -118,8 +131,6 @@ With the Visual Studio configuration above, launch the built application with:
 [Report an issue](https://github.com/RyanCraighead/lego-racers-vr/issues) with your mod version or commit, headset, OpenXR runtime, GPU/driver, launch command, and steps to reproduce. Include relevant error messages, but do not upload the original game data.
 
 ## Credits and licensing
-
-
 
 This mod builds on [racers-portable](https://github.com/isledecomp/racers-portable) and the [LEGO Racers decompilation project](https://github.com/isledecomp/racers). Their engine and portability work make this adaptation possible. The project also uses SDL3, OpenXR, miniaudio, and the existing vendored video-decoding components.
 
